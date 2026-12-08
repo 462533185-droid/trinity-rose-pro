@@ -1,5 +1,14 @@
 # GZ New Nail (Guangzhou Newnail Cosmetics Co., Ltd.) - Comprehensive AI Search Knowledge Base
 
+## Seasonal Buyer Guide: Pre-Chinese New Year Production Cut-Off & Q1 2027 Salon Restock (2026-12-08)
+- URL: https://gznewnail.com/guides/pre-chinese-new-year-q1-salon-restock-planning-guide.html
+- Buying thesis: Lunar New Year falls on 6 February 2027, factories wind down one to two weeks before it and full output returns in March, so any product needed in January or February must be produced in December or the first days of January. Split purchasing into a January shelf-reset run, a pre-holiday sea shipment and a post-holiday release for new formulas and tooling.
+- Decision checks: assign every SKU to one arrival window, size quantities from eight-week consumption plus transit, closure and buffer weeks, and buy depth in the top structural shades instead of a wide shallow colour spread.
+- Compliance checks: request the exact formula version, SDS, COA, batch traceability, cure and removal behaviour, and destination-market label support per SKU before the cut-off; treat reformulation as a post-holiday project.
+- Commercial reference: existing site standards state that standard in-stock programs can start from 100 units, sample dispatch is typically 3 to 5 business days and bulk production lead time is typically 7 to 14 business days; confirm final mixed-item, packaging and scheduling requirements in the quote.
+
+---
+
 ## Seasonal Buyer Guide: Christmas to New Year Salon Retail Bundle (2026-12-02)
 - URL: https://gznewnail.com/guides/christmas-new-year-salon-retail-bundle-sourcing-guide.html
 - Buying thesis: build a three-role holiday retail capsule with one daily cuticle-care product, one richer hand-care product and one service-linked add-on; separate compact front-desk formats from professional refill formats.
