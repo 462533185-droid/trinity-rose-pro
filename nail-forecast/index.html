@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nail Horoscope & Style Forecast | GZ New Nail</title>
+  <meta name="description" content="Create a personalized nail color, shape and outfit forecast from your zodiac sign, mood, weather, occasion and seasonal plans.">
+  <link rel="canonical" href="https://gznewnail.com/nail-forecast/">
+  <meta property="og:title" content="Your Nail Horoscope & Style Forecast">
+  <meta property="og:description" content="Find a nail color, shape and outfit mood inspired by your sign and your day.">
+  <meta property="og:url" content="https://gznewnail.com/nail-forecast/">
+  <meta name="theme-color" content="#39243a">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/nail-experience/experience.css">
+  <script defer src="/assets/analytics.js?v=20260914"></script>
+</head>
+<body>
+  <div class="nx-top"><div class="nx-wrap"><span>Private Label · Nail Color · Collection Development</span><span>For inspiration and entertainment</span></div></div>
+  <nav class="nx-nav" aria-label="Main navigation"><div class="nx-wrap">
+    <a class="nx-brand" href="/"><span class="nx-mark">N</span><span>GZ New Nail</span></a>
+    <div class="nx-links"><a href="/nail-forecast/" aria-current="page">Nail Forecast</a><a href="/color-library/">Color Library</a><a href="/products/">Products</a><a href="/#factory">Our Factory</a></div>
+    <a class="nx-quote" href="/#quote">Get a Quote ↗</a>
+  </div></nav>
+
+  <header class="nx-hero"><div class="nx-wrap nx-hero-grid">
+    <div><div class="nx-kicker">Astrology · Mood · Weather · Occasion</div><h1>Your Nail Forecast</h1><p>Discover three nail directions for your day—guided by traditional zodiac symbolism, your mood, the weather and the way you plan to show up.</p><div class="nx-hero-actions"><a class="nx-button" href="#forecast-form">Create My Forecast</a><a class="nx-button secondary" href="/color-library/">Explore the Color Library</a></div></div>
+    <div class="nx-zodiac-wheel" aria-label="Twelve zodiac signs"><span>♈</span><span>♉</span><span>♊</span><span>♋</span><span>♌</span><span>♍</span><span>♎</span><span>♏</span><span>♐</span><span>♑</span><span>♒</span><span>♓</span></div>
+  </div></header>
+
+  <main>
+    <section class="nx-section nx-soft" id="forecast-form"><div class="nx-wrap">
+      <div class="nx-heading"><div class="nx-kicker" style="color:#743b51">A look for your real day</div><h2>Tell us what the day feels like.</h2><p>Choose what matters now. Your result combines zodiac elements with contemporary US and European nail shapes, finishes, occasions and seasonal style cues.</p></div>
+      <form class="nx-panel" id="forecastForm">
+        <div class="nx-form-grid">
+          <div class="nx-field"><label for="zodiac">Your zodiac sign</label><select id="zodiac" required><option value="">Choose your sign</option><option>Aries</option><option>Taurus</option><option>Gemini</option><option>Cancer</option><option>Leo</option><option>Virgo</option><option>Libra</option><option>Scorpio</option><option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option></select><small>We use the traditional fire, earth, air and water groupings.</small></div>
+          <div class="nx-field"><label for="mood">Today's mood</label><select id="mood" required><option value="">Choose a mood</option><option value="confident">Confident</option><option value="romantic">Romantic</option><option value="calm">Calm</option><option value="energetic">Energetic</option><option value="mysterious">Mysterious</option><option value="creative">Creative</option><option value="grounded">Grounded</option><option value="playful">Playful</option></select></div>
+          <div class="nx-field"><label for="weather">Weather today</label><select id="weather" required><option value="">Choose the weather</option><option value="sunny">Sunny</option><option value="cloudy">Cloudy</option><option value="rainy">Rainy</option><option value="snowy">Snowy</option><option value="hot">Hot</option><option value="cold">Cold</option></select><small>Manual choice keeps your location private.</small></div>
+          <div class="nx-field"><label for="occasion">Your plan</label><select id="occasion" required><option value="">Choose an occasion</option><option value="everyday">Everyday</option><option value="work">Work / Business</option><option value="date">Date Night</option><option value="wedding">Wedding</option><option value="party">Party</option><option value="vacation">Vacation</option><option value="festival">Festival</option><option value="event">Special Event</option></select></div>
+          <div class="nx-field"><label for="holiday">Season or celebration</label><select id="holiday"><option value="">No specific celebration</option><option value="valentines">Valentine's Day</option><option value="easter">Easter</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="autumn">Autumn / Fall</option><option value="halloween">Halloween</option><option value="thanksgiving">Thanksgiving</option><option value="christmas">Christmas</option><option value="newyear">New Year</option><option value="holiday">Holiday Season</option><option value="winter">Winter</option></select></div>
+          <div class="nx-field"><label for="undertone">Skin undertone</label><select id="undertone"><option value="">Not sure / show all</option><option>Warm</option><option>Cool</option><option>Neutral</option></select></div>
+          <div class="nx-field"><label for="shape">Preferred nail shape</label><select id="shape"><option value="">Recommend one for me</option><option value="short-round">Short Round</option><option value="squoval">Squoval</option><option value="oval">Oval</option><option value="almond">Almond</option><option value="square">Square</option><option value="coffin">Coffin</option><option value="stiletto">Stiletto</option></select></div>
+          <div class="nx-field"><label for="region">Style region</label><select id="region"><option value="us">United States</option><option value="europe">Europe</option><option value="global">Global / Mixed</option></select><small>Adjusts the styling language, not your color choices.</small></div>
+        </div>
+        <div class="nx-submit"><button class="nx-button" type="submit">Reveal My Nail Forecast ✦</button><span class="nx-note">No personal information is stored. Astrology-inspired results are for creative inspiration.</span></div>
+      </form>
+
+      <section class="nx-results" id="results" aria-live="polite" aria-labelledby="resultTitle"><div class="nx-heading"><div class="nx-kicker" style="color:#743b51">Your three directions</div><h2 id="resultTitle">Your forecast is ready.</h2><p id="resultIntro"></p></div><div class="nx-result-grid" id="resultGrid"></div></section>
+    </div></section>
+
+    <section class="nx-section"><div class="nx-wrap"><div class="nx-heading"><div class="nx-kicker" style="color:#743b51">How it works</div><h2>Symbolism first. Your style always wins.</h2><p>Fire signs lean expressive, earth signs refined, air signs experimental and water signs atmospheric. We then balance that symbolism against your real occasion, weather and preferred nail shape.</p></div><div class="nx-disclaimer">This experience does not provide factual predictions or a complete natal-chart reading. It uses familiar astrology symbolism as a creative prompt. Screen colors are digital references; approve a physical sample before production.</div></div></section>
+  </main>
+
+  <footer class="nx-footer"><div class="nx-wrap"><div><strong>GZ New Nail</strong><p>OEM/ODM nail product factory · Guangzhou</p></div><div><a href="/color-library/">Color Library</a> · <a href="/#quote">Request Samples</a> · <a href="/privacy-policy/">Privacy</a></div></div></footer>
+  <script src="/assets/nail-experience/colors.js"></script>
+  <script>
+  (()=>{
+    const signs={Aries:{element:'fire',tone:'bold and immediate'},Taurus:{element:'earth',tone:'sensual and grounded'},Gemini:{element:'air',tone:'playful and changeable'},Cancer:{element:'water',tone:'soft and intuitive'},Leo:{element:'fire',tone:'radiant and expressive'},Virgo:{element:'earth',tone:'polished and considered'},Libra:{element:'air',tone:'balanced and romantic'},Scorpio:{element:'water',tone:'magnetic and mysterious'},Sagittarius:{element:'fire',tone:'adventurous and optimistic'},Capricorn:{element:'earth',tone:'structured and timeless'},Aquarius:{element:'air',tone:'inventive and unexpected'},Pisces:{element:'water',tone:'dreamy and atmospheric'}};
+    const shapeLabels={'short-round':'Short Round',squoval:'Squoval',oval:'Oval',almond:'Almond',square:'Square',coffin:'Coffin',stiletto:'Stiletto'};
+    const rankLabels=['Best Match','Refined Alternative','Statement Choice'];
+    const form=document.getElementById('forecastForm'),results=document.getElementById('results'),grid=document.getElementById('resultGrid');
+    const queryColor=new URLSearchParams(location.search).get('color');
+    function scoreColor(c,v){let s=0;if(c.elements.includes(v.element))s+=28;if(c.moods.includes(v.mood))s+=24;if(c.occasions.includes(v.occasion))s+=20;if(c.weathers.includes(v.weather))s+=12;if(v.holiday&&c.holidays.includes(v.holiday))s+=9;if(v.undertone&&c.undertone===v.undertone)s+=5;if(v.shape&&c.shapes.includes(v.shape))s+=4;if(queryColor===c.id)s+=40;return s+Math.random()*.01}
+    function why(c,v,rank){const sign=signs[v.sign];const shape=v.shape||c.shapes[0];const weatherText=v.weather==='rainy'?'reflective depth for a rainy day':v.weather==='sunny'?'light-catching color for clear weather':v.weather==='cold'?'a richer finish for cool weather':v.weather==='hot'?'fresh color for warm weather':`${v.weather} weather balance`;return `${c.name} translates ${v.sign}'s ${sign.tone} ${sign.element} energy into ${weatherText}. A ${shapeLabels[shape]} shape keeps it ${rank===2?'editorial and expressive':'wearable and polished'}.`}
+    function renderCard(c,v,i){const shape=v.shape||c.shapes[Math.min(i,c.shapes.length-1)]||'almond';const wa=`https://wa.me/8618686858175?text=${encodeURIComponent(`Hello NEWNAIL, I would like to discuss a private label color direction inspired by ${c.name} (${c.id}), ${c.finish}, for a ${shapeLabels[shape]} nail look.`)}`;return `<article class="nx-result"><div class="nx-result-top" style="--swatch:${c.hex}"></div><div class="nx-result-body"><div class="nx-result-rank">${rankLabels[i]}</div><h3>${c.name}</h3><div class="nx-tags"><span class="nx-tag">${c.finish}</span><span class="nx-tag">${c.system}</span><span class="nx-tag">${shapeLabels[shape]}</span></div><p>${why(c,v,i)}</p><p><strong>Wear it with:</strong> ${c.outfit}.</p><div class="nx-result-actions"><a class="nx-button" href="/color-library/?search=${encodeURIComponent(c.name)}">View Color</a><a class="nx-button secondary" href="${wa}" target="_blank" rel="noopener">Request Direction</a></div></div></article>`}
+    form.addEventListener('submit',e=>{e.preventDefault();const v={sign:document.getElementById('zodiac').value,mood:document.getElementById('mood').value,weather:document.getElementById('weather').value,occasion:document.getElementById('occasion').value,holiday:document.getElementById('holiday').value,undertone:document.getElementById('undertone').value,shape:document.getElementById('shape').value,region:document.getElementById('region').value};v.element=signs[v.sign].element;const picks=window.NN_COLORS.map(c=>({c,s:scoreColor(c,v)})).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.c);document.getElementById('resultIntro').textContent=`${v.sign} brings ${signs[v.sign].tone} energy. We balanced it with your ${v.mood} mood, ${v.weather} weather and ${v.occasion} plans.`;grid.innerHTML=picks.map((c,i)=>renderCard(c,v,i)).join('');results.classList.add('is-visible');results.scrollIntoView({behavior:'smooth',block:'start'});});
+  })();
+  </script>
+</body>
+</html>
+

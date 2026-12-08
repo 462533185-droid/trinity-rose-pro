@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Digital Nail Color Library | GZ New Nail</title>
+  <meta name="description" content="Browse nail color directions by family, finish and product system, build a palette and request physical samples for private label development.">
+  <link rel="canonical" href="https://gznewnail.com/color-library/">
+  <meta property="og:title" content="NEWNAIL Digital Color Library">
+  <meta property="og:description" content="Explore nail color directions, finishes and collection ideas.">
+  <meta property="og:url" content="https://gznewnail.com/color-library/">
+  <meta name="theme-color" content="#39243a">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/nail-experience/experience.css">
+  <script defer src="/assets/analytics.js?v=20260914"></script>
+</head>
+<body>
+  <div class="nx-top"><div class="nx-wrap"><span>Digital Preview Palette · Physical sample approval required</span><span>Private Label · Custom Color Development</span></div></div>
+  <nav class="nx-nav" aria-label="Main navigation"><div class="nx-wrap">
+    <a class="nx-brand" href="/"><span class="nx-mark">N</span><span>GZ New Nail</span></a>
+    <div class="nx-links"><a href="/nail-forecast/">Nail Forecast</a><a href="/color-library/" aria-current="page">Color Library</a><a href="/products/">Products</a><a href="/#factory">Our Factory</a></div>
+    <a class="nx-quote" href="/#quote">Get a Quote ↗</a>
+  </div></nav>
+
+  <header class="nx-hero"><div class="nx-wrap nx-hero-grid">
+    <div><div class="nx-kicker">Color · Finish · Collection</div><h1>Digital Color Library</h1><p>Search a curated preview palette, compare finishes and save the directions you want to develop into your next private label collection.</p><div class="nx-hero-actions"><a class="nx-button" href="#library">Explore Colors</a><a class="nx-button secondary" href="/nail-forecast/">Create My Nail Forecast</a></div></div>
+    <div class="nx-zodiac-wheel" aria-hidden="true"><span style="background:#f2dad6"></span><span style="background:#b6283f"></span><span style="background:#e57935"></span><span style="background:#176c57"></span><span style="background:#78a9d1"></span><span style="background:#243b63"></span><span style="background:#b19acb"></span><span style="background:#633949"></span><span style="background:#c7a591"></span><span style="background:#eee7df"></span><span style="background:#a9adb7"></span><span style="background:#29272b"></span></div>
+  </div></header>
+
+  <main>
+    <section class="nx-section" id="library"><div class="nx-wrap">
+      <div class="nx-heading"><div class="nx-kicker" style="color:#743b51">Preview palette</div><h2>Find a color direction.</h2><p>This first release contains curated digital references. Production color codes, real swatch photography and availability can be imported into the same library as they are approved.</p></div>
+      <div class="nx-library-controls" aria-label="Color filters">
+        <input id="search" type="search" placeholder="Search color name or reference…" aria-label="Search colors">
+        <select id="family" aria-label="Filter by color family"><option value="">All families</option></select>
+        <select id="finish" aria-label="Filter by finish"><option value="">All finishes</option></select>
+        <select id="system" aria-label="Filter by product system"><option value="">All systems</option></select>
+      </div>
+      <p class="nx-note" id="count" aria-live="polite"></p>
+      <div class="nx-color-grid" id="colorGrid"></div>
+      <div class="nx-selection" id="selection"><div><strong>Your palette</strong><div class="nx-selection-list" id="selectionList"></div></div><div><button class="nx-button secondary" id="copyPalette" type="button">Copy Palette</button> <a class="nx-button" id="requestPalette" href="/#quote">Request Samples</a></div></div>
+    </div></section>
+
+    <section class="nx-section nx-soft"><div class="nx-wrap"><div class="nx-heading"><div class="nx-kicker" style="color:#743b51">For brand development</div><h2>Turn a saved palette into a physical sample plan.</h2><p>Choose a focused group of colors, then discuss formula, opacity, finish, bottle, label, packaging and destination-market documents with our team.</p></div><div class="nx-disclaimer">Digital colors vary by screen, lighting, product chemistry, layer count and finish. Names and PREVIEW references on this page are creative directions, not confirmed production SKUs. Always approve a physical sample and written specification before production.</div></div></section>
+  </main>
+
+  <footer class="nx-footer"><div class="nx-wrap"><div><strong>GZ New Nail</strong><p>OEM/ODM nail product factory · Guangzhou</p></div><div><a href="/nail-forecast/">Nail Forecast</a> · <a href="/#quote">Request Samples</a> · <a href="/privacy-policy/">Privacy</a></div></div></footer>
+  <script src="/assets/nail-experience/colors.js"></script>
+  <script>
+  (()=>{
+    const grid=document.getElementById('colorGrid'),search=document.getElementById('search'),family=document.getElementById('family'),finish=document.getElementById('finish'),system=document.getElementById('system'),selection=document.getElementById('selection'),selectionList=document.getElementById('selectionList');
+    let saved=JSON.parse(localStorage.getItem('nn-palette')||'[]').filter(id=>window.NN_COLORS.some(c=>c.id===id));
+    const unique=key=>[...new Set(window.NN_COLORS.map(c=>c[key]))].sort();
+    function options(el,values){el.insertAdjacentHTML('beforeend',values.map(v=>`<option value="${v}">${v}</option>`).join(''))}
+    options(family,unique('family'));options(finish,unique('finish'));options(system,unique('system'));
+    const q=new URLSearchParams(location.search).get('search');if(q)search.value=q;
+    function card(c){const isSaved=saved.includes(c.id);return `<article class="nx-color-card"><div class="nx-swatch" style="--swatch:${c.hex}" aria-label="Digital color preview for ${c.name}"></div><div class="nx-color-body"><div class="nx-color-meta">${c.id} · ${c.family}</div><h3>${c.name}</h3><div class="nx-tags"><span class="nx-tag">${c.finish}</span><span class="nx-tag">${c.system}</span><span class="nx-tag">${c.undertone}</span></div><div class="nx-color-actions"><button class="nx-icon-button ${isSaved?'is-saved':''}" data-save="${c.id}" type="button">${isSaved?'Saved ✓':'Save Color'}</button><a class="nx-icon-button" href="/nail-forecast/?color=${encodeURIComponent(c.id)}">Use in Forecast</a></div></div></article>`}
+    function updateSelection(){localStorage.setItem('nn-palette',JSON.stringify(saved));const colors=saved.map(id=>window.NN_COLORS.find(c=>c.id===id)).filter(Boolean);selection.classList.toggle('is-visible',colors.length>0);selectionList.innerHTML=colors.map(c=>`<span class="nx-selected-dot"><i style="--swatch:${c.hex}"></i>${c.name}</span>`).join('');document.getElementById('requestPalette').href=`https://wa.me/8618686858175?text=${encodeURIComponent(`Hello NEWNAIL, I would like to discuss a physical sample palette based on: ${colors.map(c=>`${c.name} (${c.id})`).join(', ')}.`)}`}
+    function render(){const term=search.value.trim().toLowerCase();const matches=window.NN_COLORS.filter(c=>(!term||`${c.name} ${c.id} ${c.family} ${c.finish}`.toLowerCase().includes(term))&&(!family.value||c.family===family.value)&&(!finish.value||c.finish===finish.value)&&(!system.value||c.system===system.value));document.getElementById('count').textContent=`Showing ${matches.length} of ${window.NN_COLORS.length} digital color directions.`;grid.innerHTML=matches.length?matches.map(card).join(''):'<div class="nx-empty">No colors match these filters. Try a broader search.</div>';grid.querySelectorAll('[data-save]').forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id].slice(-12);render();updateSelection()}))}
+    [search,family,finish,system].forEach(el=>el.addEventListener(el===search?'input':'change',render));
+    document.getElementById('copyPalette').addEventListener('click',async()=>{const text=saved.map(id=>{const c=window.NN_COLORS.find(x=>x.id===id);return `${c.name} (${c.id}) — ${c.finish}, ${c.system}`}).join('\n');try{await navigator.clipboard.writeText(text);document.getElementById('copyPalette').textContent='Copied ✓'}catch(e){alert(text)}});
+    render();updateSelection();
+  })();
+  </script>
+</body>
+</html>
