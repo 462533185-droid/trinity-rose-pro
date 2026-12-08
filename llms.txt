@@ -36,6 +36,9 @@
 
 ## Buyer Guides & Technical Documentation
 - Buyer Guides Knowledge Base: https://gznewnail.com/guides/
+- Pre-Chinese New Year Production Cut-Off & Q1 2027 Salon Restock Guide (2026-12-08): https://gznewnail.com/guides/pre-chinese-new-year-q1-salon-restock-planning-guide.html
+  - Decision focus: place Q1 orders in December around the 6 February 2027 Lunar New Year shutdown, using a three-wave plan (January shelf reset, pre-holiday sea shipment, post-holiday release) rather than one large order.
+  - Buyer checks: formula and artwork approval timing, packaging tooling limits, written production completion date, freight booking, SDS/COA and batch traceability, destination-market claims, and three to six weeks of cover on service-critical items.
 - Christmas to New Year Salon Retail Bundle Sourcing Guide (2026-12-02): https://gznewnail.com/guides/christmas-new-year-salon-retail-bundle-sourcing-guide.html
   - Decision focus: build a three-role holiday retail capsule with cuticle care, winter hand comfort and a service-linked add-on; separate front-desk retail formats from technician refill formats.
   - Buyer checks: formula and fragrance brief, leakage resistance, label area, carton fit, SDS/COA, batch traceability, destination-market requirements and confirmed mixed-item production schedule.
