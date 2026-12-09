@@ -29,18 +29,23 @@
 
   <main>
     <section class="nx-section" id="library"><div class="nx-wrap">
-      <div class="nx-heading"><div class="nx-kicker" style="color:#743b51">440 production color directions</div><h2>Choose your color, shape and finish.</h2><p>Select any shade, preview it on seven nail shapes, then switch between a glossy or matte top-coat effect before requesting a physical sample.</p></div>
+      <div class="nx-heading"><div class="nx-kicker" style="color:#743b51">440 production color directions</div><h2>Choose your color, shape and finish.</h2><p>Select a compact color key, preview it on a fixed natural hand model, then switch between real GZ New Nail tip shapes and glossy or matte top-coat effects.</p></div>
       <section class="nx-tryon" aria-labelledby="tryonTitle">
         <div class="nx-tryon-stage">
-          <div class="nx-nail-preview shape-almond finish-glossy" id="nailPreview" aria-label="Interactive nail preview"></div>
-          <div class="nx-preview-caption"><span id="previewCode">NN-GP-001</span><strong id="previewName">Loading color…</strong><span id="previewChoice">Almond · GLOSSY</span></div>
+          <div class="nx-hand-preview shape-h105-28 finish-glossy" id="handPreview" aria-label="Interactive preview on a fixed natural hand model">
+            <img src="/assets/nail-experience/hand-model-natural.webp" alt="Natural hand model used for the interactive nail preview">
+            <i class="nx-hand-nail nail-l-pinky"></i><i class="nx-hand-nail nail-l-ring"></i><i class="nx-hand-nail nail-l-middle"></i><i class="nx-hand-nail nail-l-index"></i><i class="nx-hand-nail nail-l-thumb"></i>
+            <i class="nx-hand-nail nail-r-thumb"></i><i class="nx-hand-nail nail-r-index"></i><i class="nx-hand-nail nail-r-middle"></i><i class="nx-hand-nail nail-r-ring"></i><i class="nx-hand-nail nail-r-pinky"></i>
+          </div>
+          <div class="nx-preview-caption"><span id="previewCode">NN-GP-001</span><strong id="previewName">Loading color…</strong><span id="previewChoice">H105-28 Medium Almond · GLOSSY</span></div>
         </div>
         <div class="nx-tryon-controls">
-          <div><div class="nx-kicker" style="color:#743b51">Interactive preview</div><h3 id="tryonTitle">Build your nail sample.</h3><p>Screen previews are directional. Final color, opacity and finish must be approved on a physical swatch.</p></div>
+          <div><div class="nx-kicker" style="color:#743b51">Interactive preview</div><h3 id="tryonTitle">Try it on natural hands.</h3><p>The hand model remains fixed while the physical nail-tip model, color and finish change.</p></div>
           <fieldset class="nx-choice-group"><legend>1. Choose nail shape</legend><div class="nx-choice-row" id="shapeChoices">
-            <button type="button" data-shape="short-round">Short Round</button><button type="button" data-shape="squoval">Squoval</button><button type="button" data-shape="oval">Oval</button><button type="button" data-shape="almond" class="is-active">Almond</button><button type="button" data-shape="square">Square</button><button type="button" data-shape="coffin">Coffin</button><button type="button" data-shape="stiletto">Stiletto</button>
+            <button type="button" data-shape="h105-1"><b>H105-1</b> Long Coffin</button><button type="button" data-shape="h105-2"><b>H105-2</b> Medium Oval</button><button type="button" data-shape="h105-3"><b>H105-3</b> Medium Coffin</button><button type="button" data-shape="h105-12"><b>H105-12</b> Short Stiletto</button><button type="button" data-shape="h105-28" class="is-active"><b>H105-28</b> Medium Almond</button><button type="button" data-shape="h104-13"><b>H104-13</b> XXL Square</button>
           </div></fieldset>
           <fieldset class="nx-choice-group"><legend>2. Choose top-coat finish</legend><div class="nx-choice-row" id="coatChoices"><button type="button" data-coat="GLOSSY" class="is-active">GLOSSY</button><button type="button" data-coat="MATTE">MATTE</button></div></fieldset>
+          <div class="nx-selected-tip"><span>Selected physical nail tip</span><a id="selectedTipLink" href="/products/soft-gel-nail-tips/h105-28-clear-medium-almond.html">View H105-28 product →</a></div>
           <div class="nx-tryon-actions"><a class="nx-button" id="requestCurrent" href="#">Request This Combination</a><button class="nx-button secondary" id="saveCurrent" type="button">Save to Palette</button></div>
         </div>
       </section>
@@ -52,6 +57,7 @@
       </div>
       <p class="nx-note" id="count" aria-live="polite"></p>
       <div class="nx-color-grid" id="colorGrid"></div>
+      <div class="nx-show-more"><button class="nx-button secondary" id="showMore" type="button">Show More Colors</button></div>
       <div class="nx-selection" id="selection"><div><strong>Your palette</strong><div class="nx-selection-list" id="selectionList"></div></div><div><button class="nx-button secondary" id="copyPalette" type="button">Copy Palette</button> <a class="nx-button" id="requestPalette" href="/#quote">Request Samples</a></div></div>
     </div></section>
 
@@ -62,31 +68,39 @@
   <script src="/assets/nail-experience/colors.js"></script>
   <script>
   (()=>{
-    const grid=document.getElementById('colorGrid'),search=document.getElementById('search'),family=document.getElementById('family'),finish=document.getElementById('finish'),system=document.getElementById('system'),selection=document.getElementById('selection'),selectionList=document.getElementById('selectionList'),nailPreview=document.getElementById('nailPreview');
-    const shapeLabels={'short-round':'Short Round',squoval:'Squoval',oval:'Oval',almond:'Almond',square:'Square',coffin:'Coffin',stiletto:'Stiletto'};
+    const grid=document.getElementById('colorGrid'),search=document.getElementById('search'),family=document.getElementById('family'),finish=document.getElementById('finish'),system=document.getElementById('system'),selection=document.getElementById('selection'),selectionList=document.getElementById('selectionList'),handPreview=document.getElementById('handPreview'),showMore=document.getElementById('showMore');
+    const shapes={
+      'h105-1':{label:'H105-1 Long Coffin',url:'/products/soft-gel-nail-tips/h105-1-half-matte-long-coffin.html'},
+      'h105-2':{label:'H105-2 Medium Oval',url:'/products/soft-gel-nail-tips/h105-2-half-matte-medium-oval.html'},
+      'h105-3':{label:'H105-3 Medium Coffin',url:'/products/soft-gel-nail-tips/h105-3-matte-medium-coffin.html'},
+      'h105-12':{label:'H105-12 Short Stiletto',url:'/products/soft-gel-nail-tips/h105-12-matte-short-stiletto.html'},
+      'h105-28':{label:'H105-28 Medium Almond',url:'/products/soft-gel-nail-tips/h105-28-clear-medium-almond.html'},
+      'h104-13':{label:'H104-13 XXL Straight Square',url:'/products/soft-gel-nail-tips/h104-13-xxl-straight-square-nail-tips.html'}
+    };
     let saved=JSON.parse(localStorage.getItem('nn-palette')||'[]').filter(id=>window.NN_COLORS.some(c=>c.id===id));
     let current=window.NN_COLORS.find(c=>c.id===new URLSearchParams(location.search).get('color'))||window.NN_COLORS.find(c=>c.id===saved[0])||window.NN_COLORS[0];
-    let selectedShape=localStorage.getItem('nn-shape')||'almond',selectedCoat=localStorage.getItem('nn-coat')||'GLOSSY';
+    let selectedShape=shapes[localStorage.getItem('nn-shape')]?localStorage.getItem('nn-shape'):'h105-28',selectedCoat=localStorage.getItem('nn-coat')||'GLOSSY',visibleLimit=48;
     const unique=key=>[...new Set(window.NN_COLORS.map(c=>c[key]))].sort();
     function options(el,values){el.insertAdjacentHTML('beforeend',values.map(v=>`<option value="${v}">${v}</option>`).join(''))}
     options(family,unique('family'));options(finish,unique('finish'));options(system,unique('system'));
     const q=new URLSearchParams(location.search).get('search');if(q)search.value=q;
-    function card(c){const isSaved=saved.includes(c.id),isCurrent=current&&current.id===c.id;return `<article class="nx-color-card ${isCurrent?'is-current':''}"><button class="nx-swatch nx-swatch-button" data-try="${c.id}" style="--swatch:${c.hex}" aria-label="Preview ${c.name}"></button><div class="nx-color-body"><div class="nx-color-meta">${c.id} · ${c.family}</div><h3>${c.name}</h3><div class="nx-tags"><span class="nx-tag">${c.finish}</span><span class="nx-tag">GLOSSY / MATTE</span><span class="nx-tag">${c.undertone}</span></div><div class="nx-color-actions"><button class="nx-icon-button" data-try="${c.id}" type="button">Try Color</button><button class="nx-icon-button ${isSaved?'is-saved':''}" data-save="${c.id}" type="button">${isSaved?'Saved ✓':'Save Color'}</button></div></div></article>`}
-    function updatePreview(){if(!current)return;nailPreview.style.setProperty('--preview-color',current.hex);nailPreview.className=`nx-nail-preview shape-${selectedShape} finish-${selectedCoat.toLowerCase()}`;document.getElementById('previewCode').textContent=current.id;document.getElementById('previewName').textContent=current.name;document.getElementById('previewChoice').textContent=`${shapeLabels[selectedShape]} · ${selectedCoat}`;document.querySelectorAll('[data-shape]').forEach(b=>b.classList.toggle('is-active',b.dataset.shape===selectedShape));document.querySelectorAll('[data-coat]').forEach(b=>b.classList.toggle('is-active',b.dataset.coat===selectedCoat));const message=`Hello NEWNAIL, I would like a physical sample for ${current.name} (${current.id}), ${shapeLabels[selectedShape]} shape, ${selectedCoat} top-coat finish. Original texture: ${current.finish}.`;const link=document.getElementById('requestCurrent');link.href=`https://wa.me/8618686858175?text=${encodeURIComponent(message)}`;link.target='_blank';link.rel='noopener'}
-    function setCurrent(id,scroll=true){current=window.NN_COLORS.find(c=>c.id===id)||current;updatePreview();grid.querySelectorAll('.nx-color-card').forEach(card=>card.classList.toggle('is-current',card.querySelector(`[data-try="${current.id}"]`)!==null));if(scroll)document.querySelector('.nx-tryon').scrollIntoView({behavior:'smooth',block:'center'})}
+    function contrast(hex){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (.299*r+.587*g+.114*b)>165?'dark':'light'}
+    function card(c){const isCurrent=current&&current.id===c.id;return `<button class="nx-color-key ${isCurrent?'is-current':''} text-${contrast(c.hex)}" data-try="${c.id}" style="--swatch:${c.hex}" aria-label="Preview ${c.name}, ${c.id}"><span>${c.id.replace('NN-GP-','')}</span><strong>${c.name}</strong></button>`}
+    function updatePreview(){if(!current)return;handPreview.style.setProperty('--preview-color',current.hex);handPreview.className=`nx-hand-preview shape-${selectedShape} finish-${selectedCoat.toLowerCase()}`;document.getElementById('previewCode').textContent=current.id;document.getElementById('previewName').textContent=current.name;document.getElementById('previewChoice').textContent=`${shapes[selectedShape].label} · ${selectedCoat}`;document.querySelectorAll('[data-shape]').forEach(b=>b.classList.toggle('is-active',b.dataset.shape===selectedShape));document.querySelectorAll('[data-coat]').forEach(b=>b.classList.toggle('is-active',b.dataset.coat===selectedCoat));const tipLink=document.getElementById('selectedTipLink');tipLink.href=shapes[selectedShape].url;tipLink.textContent=`View ${shapes[selectedShape].label.split(' ')[0]} product →`;const message=`Hello NEWNAIL, I would like a physical sample for ${current.name} (${current.id}), ${shapes[selectedShape].label}, ${selectedCoat} top-coat finish. Original texture: ${current.finish}.`;const link=document.getElementById('requestCurrent');link.href=`https://wa.me/8618686858175?text=${encodeURIComponent(message)}`;link.target='_blank';link.rel='noopener'}
+    function setCurrent(id,scroll=true){current=window.NN_COLORS.find(c=>c.id===id)||current;updatePreview();grid.querySelectorAll('.nx-color-key').forEach(key=>key.classList.toggle('is-current',key.dataset.try===current.id));if(scroll)document.querySelector('.nx-tryon').scrollIntoView({behavior:'smooth',block:'center'})}
     function toggleSaved(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id].slice(-12);render();updateSelection()}
-    function updateSelection(){localStorage.setItem('nn-palette',JSON.stringify(saved));const colors=saved.map(id=>window.NN_COLORS.find(c=>c.id===id)).filter(Boolean);selection.classList.toggle('is-visible',colors.length>0);selectionList.innerHTML=colors.map(c=>`<span class="nx-selected-dot"><i style="--swatch:${c.hex}"></i>${c.name}</span>`).join('');document.getElementById('requestPalette').href=`https://wa.me/8618686858175?text=${encodeURIComponent(`Hello NEWNAIL, I would like to discuss physical samples for: ${colors.map(c=>`${c.name} (${c.id})`).join(', ')}. Preferred shape: ${shapeLabels[selectedShape]}. Top-coat finish: ${selectedCoat}.`)}`}
-    function bindCards(){grid.querySelectorAll('[data-try]').forEach(btn=>btn.addEventListener('click',()=>setCurrent(btn.dataset.try)));grid.querySelectorAll('[data-save]').forEach(btn=>btn.addEventListener('click',()=>toggleSaved(btn.dataset.save)))}
-    function render(){const term=search.value.trim().toLowerCase();const matches=window.NN_COLORS.filter(c=>(!term||`${c.name} ${c.id} ${c.family} ${c.finish}`.toLowerCase().includes(term))&&(!family.value||c.family===family.value)&&(!finish.value||c.finish===finish.value)&&(!system.value||c.system===system.value));document.getElementById('count').textContent=`Showing ${matches.length} of ${window.NN_COLORS.length} colors. Choose any shade, then select shape and GLOSSY or MATTE above.`;grid.innerHTML=matches.length?matches.map(card).join(''):'<div class="nx-empty">No colors match these filters. Try a broader search.</div>';bindCards()}
-    [search,family,finish,system].forEach(el=>el.addEventListener(el===search?'input':'change',render));
+    function updateSelection(){localStorage.setItem('nn-palette',JSON.stringify(saved));const colors=saved.map(id=>window.NN_COLORS.find(c=>c.id===id)).filter(Boolean);selection.classList.toggle('is-visible',colors.length>0);selectionList.innerHTML=colors.map(c=>`<span class="nx-selected-dot"><i style="--swatch:${c.hex}"></i>${c.name}</span>`).join('');document.getElementById('requestPalette').href=`https://wa.me/8618686858175?text=${encodeURIComponent(`Hello NEWNAIL, I would like to discuss physical samples for: ${colors.map(c=>`${c.name} (${c.id})`).join(', ')}. Preferred shape: ${shapes[selectedShape].label}. Top-coat finish: ${selectedCoat}.`)}`}
+    function bindCards(){grid.querySelectorAll('[data-try]').forEach(btn=>btn.addEventListener('click',()=>setCurrent(btn.dataset.try)))}
+    function render(){const term=search.value.trim().toLowerCase();const matches=window.NN_COLORS.filter(c=>(!term||`${c.name} ${c.id} ${c.family} ${c.finish}`.toLowerCase().includes(term))&&(!family.value||c.family===family.value)&&(!finish.value||c.finish===finish.value)&&(!system.value||c.system===system.value));const shown=matches.slice(0,visibleLimit);document.getElementById('count').textContent=`Showing ${shown.length} of ${matches.length} matching colors. Select a compact color key to try it on the fixed hand model.`;grid.innerHTML=shown.length?shown.map(card).join(''):'<div class="nx-empty">No colors match these filters. Try a broader search.</div>';showMore.hidden=shown.length>=matches.length;bindCards()}
+    [search,family,finish,system].forEach(el=>el.addEventListener(el===search?'input':'change',()=>{visibleLimit=48;render()}));
+    showMore.addEventListener('click',()=>{visibleLimit+=48;render()});
     document.querySelectorAll('[data-shape]').forEach(btn=>btn.addEventListener('click',()=>{selectedShape=btn.dataset.shape;localStorage.setItem('nn-shape',selectedShape);updatePreview();updateSelection()}));
     document.querySelectorAll('[data-coat]').forEach(btn=>btn.addEventListener('click',()=>{selectedCoat=btn.dataset.coat;localStorage.setItem('nn-coat',selectedCoat);updatePreview();updateSelection()}));
     document.getElementById('saveCurrent').addEventListener('click',()=>toggleSaved(current.id));
-    document.getElementById('copyPalette').addEventListener('click',async()=>{const text=saved.map(id=>{const c=window.NN_COLORS.find(x=>x.id===id);return `${c.name} (${c.id}) — ${shapeLabels[selectedShape]}, ${selectedCoat}, ${c.finish}`}).join('\n');try{await navigator.clipboard.writeText(text);document.getElementById('copyPalette').textContent='Copied ✓'}catch(e){alert(text)}});
+    document.getElementById('copyPalette').addEventListener('click',async()=>{const text=saved.map(id=>{const c=window.NN_COLORS.find(x=>x.id===id);return `${c.name} (${c.id}) — ${shapes[selectedShape].label}, ${selectedCoat}, ${c.finish}`}).join('\n');try{await navigator.clipboard.writeText(text);document.getElementById('copyPalette').textContent='Copied ✓'}catch(e){alert(text)}});
     render();updatePreview();updateSelection();
   })();
   </script>
 </body>
 </html>
-
 
