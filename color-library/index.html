@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Digital Nail Color Library | GZ New Nail</title>
+  <title>Nail Color & Tip Studio | GZ New Nail</title>
   <meta name="description" content="Browse nail color directions by family, finish and product system, build a palette and request physical samples for private label development.">
   <link rel="canonical" href="https://gznewnail.com/color-library/">
   <meta property="og:title" content="NEWNAIL Digital Color Library">
@@ -24,13 +24,13 @@
   </div></nav>
 
   <header class="nx-hero"><div class="nx-wrap nx-hero-grid">
-    <div><div class="nx-kicker">Color · Finish · Collection</div><h1>Digital Color Library</h1><p>Search a curated preview palette, compare finishes and save the directions you want to develop into your next private label collection.</p><div class="nx-hero-actions"><a class="nx-button" href="#library">Explore Colors</a><a class="nx-button secondary" href="/nail-forecast/">Create My Nail Forecast</a></div></div>
+    <div><div class="nx-kicker">Color · Finish · Collection</div><h1>Design Your Perfect Nail Collection</h1><p>Choose a color. Try a shape. Build your collection.</p><div class="nx-hero-actions"><a class="nx-button" href="#library">Start Designing</a><a class="nx-button secondary" href="/nail-forecast/">Create My Nail Forecast</a></div></div>
     <div class="nx-studio-hero-art" aria-hidden="true"></div>
   </div></header>
 
   <main>
     <section class="nx-section" id="library"><div class="nx-wrap">
-      <div class="nx-heading"><div class="nx-kicker" style="color:#743b51">440 production color directions</div><h2>Choose your color, shape and finish.</h2><p>Select a compact color key, preview it on a fixed natural hand model, then switch between real GZ New Nail tip shapes and glossy or matte top-coat effects.</p></div>
+      <div class="nx-heading"><div class="nx-kicker" style="color:#743b51">440-color library</div><h2>NAIL COLOR &amp; TIP STUDIO</h2><p>Explore colors and soft-gel nail tips. Select a compact color key, then change the real nail-tip shape, skin tone and glossy or matte finish.</p></div>
       <section class="nx-tryon" aria-labelledby="tryonTitle">
         <div class="nx-tryon-stage">
           <div class="nx-hand-preview" id="handPreview"><canvas id="handCanvas" width="900" height="600" role="img" aria-label="Interactive natural hand and nail preview"></canvas></div>
@@ -77,7 +77,7 @@
       'h104-13':{label:'H104-13 XXL Straight Square',url:'/products/soft-gel-nail-tips/h104-13-xxl-straight-square-nail-tips.html'}
     };
     let saved=JSON.parse(localStorage.getItem('nn-palette')||'[]').filter(id=>window.NN_COLORS.some(c=>c.id===id));
-    let current=window.NN_COLORS.find(c=>c.id===new URLSearchParams(location.search).get('color'))||window.NN_COLORS.find(c=>c.id===saved[0])||window.NN_COLORS[0];
+    let current=window.NN_COLORS.find(c=>c.id===new URLSearchParams(location.search).get('color'))||window.NN_COLORS.find(c=>c.id===saved[0])||window.NN_COLORS.find(c=>c.id==='NN-GP-401')||window.NN_COLORS[0];
     let selectedShape=shapes[localStorage.getItem('nn-shape')]?localStorage.getItem('nn-shape'):'h105-28',selectedCoat=localStorage.getItem('nn-coat')||'GLOSSY',visibleLimit=48;
     const unique=key=>[...new Set(window.NN_COLORS.map(c=>c[key]))].sort();
     function options(el,values){el.insertAdjacentHTML('beforeend',values.map(v=>`<option value="${v}">${v}</option>`).join(''))}
