@@ -12,6 +12,7 @@
   <meta name="theme-color" content="#39243a">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/nail-experience/experience.css">
+  <link rel="stylesheet" href="/assets/nail-experience/experience-v2.css">
   <script defer src="/assets/analytics.js?v=20260914"></script>
 </head>
 <body>
@@ -24,8 +25,17 @@
 
   <header class="nx-hero"><div class="nx-wrap nx-hero-grid">
     <div><div class="nx-kicker">Astrology · Mood · Weather · Occasion</div><h1>Your Nail Forecast</h1><p>Discover three nail directions for your day—guided by traditional zodiac symbolism, your mood, the weather and the way you plan to show up.</p><div class="nx-hero-actions"><a class="nx-button" href="#forecast-form">Create My Forecast</a><a class="nx-button secondary" href="/color-library/">Explore the Color Library</a></div></div>
-    <div class="nx-zodiac-wheel" aria-label="Twelve zodiac signs"><span>♈</span><span>♉</span><span>♊</span><span>♋</span><span>♌</span><span>♍</span><span>♎</span><span>♏</span><span>♐</span><span>♑</span><span>♒</span><span>♓</span></div>
+    <div class="nx-studio-hero-art" aria-hidden="true"></div>
   </div></header>
+
+  <section class="nx-sign-entry" aria-labelledby="signTitle"><div class="nx-wrap">
+    <div class="nx-sign-heading"><span>✦　1 YOUR SIGN　—　2 YOUR STYLE　—　3 YOUR RESULT　✦</span><h2 id="signTitle">CHOOSE YOUR ZODIAC SIGN</h2><p>Select your sign to unlock a personalized nail color forecast.</p></div>
+    <div class="nx-sign-grid" id="signGrid"></div>
+    <div class="nx-sign-actions"><a class="nx-button" href="#forecast-form">CONTINUE TO MY STYLE →</a><a href="/color-library/">I prefer to browse colors</a></div>
+    <h2 class="nx-discover-heading">WHAT YOU’LL DISCOVER</h2>
+    <div class="nx-discover-grid"><article><h3>YOUR COLOR PALETTE</h3><p>Colors inspired by your sign and your day.</p><div class="nx-discover-dots"><i></i><i></i><i></i><i></i><i></i></div></article><article><h3>YOUR NAIL STYLE</h3><p>Choose the shape and finish that suit you.</p><img src="/assets/nail-experience/wine-look.jpg" alt="Glossy wine red nail style"></article><article><h3>RECOMMENDED PRODUCTS</h3><p>Explore matching GZ New Nail colors and soft gel tips.</p><a href="/color-library/" class="nx-button secondary">Explore the studio →</a></article></div>
+    <div class="nx-sign-trust">440 COLORS · REAL GZ NEW NAIL PRODUCTS · OEM/ODM READY</div>
+  </div></section>
 
   <main>
     <section class="nx-section nx-soft" id="forecast-form"><div class="nx-wrap">
@@ -53,6 +63,19 @@
   <footer class="nx-footer"><div class="nx-wrap"><div><strong>GZ New Nail</strong><p>OEM/ODM nail product factory · Guangzhou</p></div><div><a href="/color-library/">Color Library</a> · <a href="/#quote">Request Samples</a> · <a href="/privacy-policy/">Privacy</a></div></div></footer>
   <script src="/assets/nail-experience/colors.js"></script>
   <script>
+    (()=>{
+      const signs=[['♈','Aries','Mar 21–Apr 19'],['♉','Taurus','Apr 20–May 20'],['♊','Gemini','May 21–Jun 20'],['♋','Cancer','Jun 21–Jul 22'],['♌','Leo','Jul 23–Aug 22'],['♍','Virgo','Aug 23–Sep 22'],['♎','Libra','Sep 23–Oct 22'],['♏','Scorpio','Oct 23–Nov 21'],['♐','Sagittarius','Nov 22–Dec 21'],['♑','Capricorn','Dec 22–Jan 19'],['♒','Aquarius','Jan 20–Feb 18'],['♓','Pisces','Feb 19–Mar 20']];
+      const grid=document.getElementById('signGrid'),select=document.getElementById('zodiac');
+      signs.forEach(([symbol,name,date],index)=>{
+        const button=document.createElement('button');button.type='button';button.className='nx-sign-card'+(index===0?' is-active':'');button.setAttribute('aria-pressed',index===0?'true':'false');
+        button.innerHTML=`<span class="nx-sign-symbol">${symbol}</span><span><strong>${name.toUpperCase()}</strong><small>${date}</small></span><span class="nx-sign-stars" aria-hidden="true">✦ ⋆ ✧</span>`;
+        button.addEventListener('click',()=>{grid.querySelectorAll('button').forEach(item=>{item.classList.remove('is-active');item.setAttribute('aria-pressed','false')});button.classList.add('is-active');button.setAttribute('aria-pressed','true');select.value=name});
+        grid.appendChild(button);
+      });
+      select.value='Aries';
+    })();
+  </script>
+  <script>
   (()=>{
     const signs={Aries:{element:'fire',tone:'bold and immediate'},Taurus:{element:'earth',tone:'sensual and grounded'},Gemini:{element:'air',tone:'playful and changeable'},Cancer:{element:'water',tone:'soft and intuitive'},Leo:{element:'fire',tone:'radiant and expressive'},Virgo:{element:'earth',tone:'polished and considered'},Libra:{element:'air',tone:'balanced and romantic'},Scorpio:{element:'water',tone:'magnetic and mysterious'},Sagittarius:{element:'fire',tone:'adventurous and optimistic'},Capricorn:{element:'earth',tone:'structured and timeless'},Aquarius:{element:'air',tone:'inventive and unexpected'},Pisces:{element:'water',tone:'dreamy and atmospheric'}};
     const shapeLabels={'short-round':'Short Round',squoval:'Squoval',oval:'Oval',almond:'Almond',square:'Square',coffin:'Coffin',stiletto:'Stiletto'};
@@ -67,4 +90,5 @@
   </script>
 </body>
 </html>
+
 
