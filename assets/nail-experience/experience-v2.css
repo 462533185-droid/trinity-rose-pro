@@ -43,3 +43,12 @@
 .nx-color-key strong{font-size:11px}
 @media(max-width:900px){.nx-sign-grid{grid-template-columns:repeat(2,1fr)}.nx-discover-grid{grid-template-columns:1fr}.nx-tryon{grid-template-columns:1fr}.nx-color-grid{grid-template-columns:repeat(6,1fr)}.nx-studio-hero-art{display:none}}
 @media(max-width:600px){.nx-hero{padding:45px 0;min-height:0}.nx-sign-grid{grid-template-columns:1fr}.nx-sign-card{min-height:88px}.nx-sign-symbol{font-size:42px}.nx-sign-actions .nx-button{min-width:0}.nx-color-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.nx-tryon-stage{padding:8px 8px 80px}.nx-preview-caption{bottom:16px}}
+.nx-forecast-page .nx-top{display:none}
+.nx-forecast-page .nx-nav .nx-wrap{min-height:56px}
+.nx-forecast-page .nx-hero.nx-zodiac-hero{padding:0;min-height:0;background:#241139}
+.nx-forecast-page .nx-zodiac-hero a,.nx-forecast-page .nx-zodiac-hero img{display:block;width:100%}
+.nx-forecast-page .nx-zodiac-hero img{height:auto}
+.nx-forecast-page .nx-sign-entry{padding-top:28px;background:radial-gradient(circle at 20% 40%,#fff4fc 0,transparent 42%),radial-gradient(circle at 80% 35%,#dfc8f6 0,transparent 44%),linear-gradient(145deg,#f8e8fa,#ebd8f4 58%,#fce9f3)}
+.nx-forecast-page .nx-sign-heading h1{font:500 clamp(32px,4vw,48px) Georgia,serif;margin:0 0 4px}
+.nx-forecast-page .nx-sign-heading p{margin-bottom:28px}
+@media(max-width:600px){.nx-forecast-page .nx-zodiac-hero{overflow:hidden}.nx-forecast-page .nx-zodiac-hero img{width:175%;max-width:none;margin-left:-6%}.nx-forecast-page .nx-sign-entry{padding-top:24px}}
