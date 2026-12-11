@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#39243a">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/assets/nail-experience/experience.css">
-  <link rel="stylesheet" href="/assets/nail-experience/experience-v2.css?v=20261211a">
+  <link rel="stylesheet" href="/assets/nail-experience/experience-v2.css?v=20261211b">
   <script defer src="/assets/analytics.js?v=20260914"></script>
 </head>
 <body class="nx-forecast-page">
@@ -62,10 +62,12 @@
   <script>
     (()=>{
       const signs=[['♈','Aries','Mar 21–Apr 19'],['♉','Taurus','Apr 20–May 20'],['♊','Gemini','May 21–Jun 20'],['♋','Cancer','Jun 21–Jul 22'],['♌','Leo','Jul 23–Aug 22'],['♍','Virgo','Aug 23–Sep 22'],['♎','Libra','Sep 23–Oct 22'],['♏','Scorpio','Oct 23–Nov 21'],['♐','Sagittarius','Nov 22–Dec 21'],['♑','Capricorn','Dec 22–Jan 19'],['♒','Aquarius','Jan 20–Feb 18'],['♓','Pisces','Feb 19–Mar 20']];
+      const constellations=[[[15,48],[39,18],[62,37],[90,15],[97,61]],[[13,17],[45,36],[65,14],[89,47],[97,69]],[[12,56],[31,17],[59,35],[84,13],[99,54]],[[15,21],[39,53],[66,13],[86,39],[99,64]],[[15,62],[36,20],[63,41],[76,11],[99,54]],[[12,44],[38,13],[55,59],[80,26],[98,57]],[[14,61],[38,29],[67,17],[89,48],[100,12]],[[12,64],[36,43],[54,14],[75,33],[100,10]],[[11,58],[37,19],[62,43],[88,12],[99,57]],[[15,65],[28,29],[56,41],[78,13],[99,50]],[[14,49],[38,12],[64,33],[83,10],[100,57]],[[13,22],[31,56],[58,32],[81,58],[99,13]]];
+      const constellation=points=>`<svg class="nx-sign-constellation" viewBox="0 0 110 80" aria-hidden="true"><polyline points="${points.map(point=>point.join(',')).join(' ')}"/>${points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')}</svg>`;
       const grid=document.getElementById('signGrid'),select=document.getElementById('zodiac');
       signs.forEach(([symbol,name,date],index)=>{
         const button=document.createElement('button');button.type='button';button.className='nx-sign-card'+(index===0?' is-active':'');button.setAttribute('aria-pressed',index===0?'true':'false');
-        button.innerHTML=`<span class="nx-sign-symbol">${symbol}</span><span><strong>${name.toUpperCase()}</strong><small>${date}</small></span><span class="nx-sign-stars" aria-hidden="true">✦ ⋆ ✧</span>`;
+        button.innerHTML=`<span class="nx-sign-symbol">${symbol}</span><span><strong>${name.toUpperCase()}</strong><small>${date}</small></span>${constellation(constellations[index])}`;
         button.addEventListener('click',()=>{grid.querySelectorAll('button').forEach(item=>{item.classList.remove('is-active');item.setAttribute('aria-pressed','false')});button.classList.add('is-active');button.setAttribute('aria-pressed','true');select.value=name});
         grid.appendChild(button);
       });

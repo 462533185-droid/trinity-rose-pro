@@ -51,4 +51,8 @@
 .nx-forecast-page .nx-sign-entry{padding-top:28px;background:radial-gradient(circle at 20% 40%,#fff4fc 0,transparent 42%),radial-gradient(circle at 80% 35%,#dfc8f6 0,transparent 44%),linear-gradient(145deg,#f8e8fa,#ebd8f4 58%,#fce9f3)}
 .nx-forecast-page .nx-sign-heading h1{font:500 clamp(32px,4vw,48px) Georgia,serif;margin:0 0 4px}
 .nx-forecast-page .nx-sign-heading p{margin-bottom:28px}
+.nx-forecast-page .nx-sign-card{position:relative;overflow:hidden;background:radial-gradient(circle at 82% 36%,#f4d6ff 0,transparent 28%),radial-gradient(circle at 45% 98%,#e6c3f2 0,transparent 36%),linear-gradient(125deg,#fff9fbe8,#f0dcf5e8);border-color:#e9b9cd;box-shadow:inset 0 0 20px #fff,0 3px 10px #692d6830}
+.nx-sign-constellation{width:104px;height:76px;margin-left:auto;flex:none;overflow:visible;filter:drop-shadow(0 0 5px #e4a953)}
+.nx-sign-constellation polyline{fill:none;stroke:#e6ae6b;stroke-width:1.2}
+.nx-sign-constellation circle{fill:#fff9cd;stroke:#e6ad6a;stroke-width:.8}
 @media(max-width:600px){.nx-forecast-page .nx-zodiac-hero{overflow:hidden}.nx-forecast-page .nx-zodiac-hero img{width:175%;max-width:none;margin-left:-6%}.nx-forecast-page .nx-sign-entry{padding-top:24px}}
