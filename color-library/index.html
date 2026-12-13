@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Nail Color & Tip Studio | GZ New Nail</title>
-  <meta name="description" content="Browse nail color directions by family, finish and product system, build a palette and request physical samples for private label development.">
+  <meta name="description" content="Try 440 regular gel polish colors or the separate 50-shade cat eye gel polish collection on professional hand models.">
   <link rel="canonical" href="https://gznewnail.com/color-library/">
   <meta property="og:title" content="NEWNAIL Digital Color Library">
   <meta property="og:description" content="Explore nail color directions, finishes and collection ideas.">
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/assets/nail-experience/experience-v2.css">
   <script defer src="/assets/analytics.js?v=20260914"></script>
 </head>
-<body>
+<body class="nx-studio-page">
   <div class="nx-top"><div class="nx-wrap"><span>Digital Preview Palette · Physical sample approval required</span><span>Private Label · Custom Color Development</span></div></div>
   <nav class="nx-nav" aria-label="Main navigation"><div class="nx-wrap">
     <a class="nx-brand" href="/"><span class="nx-mark">N</span><span>GZ New Nail</span></a>
@@ -30,10 +30,11 @@
 
   <main>
     <section class="nx-section" id="library"><div class="nx-wrap">
-      <div class="nx-heading"><div class="nx-kicker" style="color:#743b51">440-color library</div><h2>NAIL COLOR &amp; TIP STUDIO</h2><p>Explore colors and soft-gel nail tips. Select a compact color key, then change the real nail-tip shape, skin tone and glossy or matte finish.</p></div>
+      <div class="nx-heading"><div class="nx-kicker" style="color:#743b51">Color library</div><h2>NAIL COLOR &amp; TIP STUDIO</h2><p>Explore regular gel polish and our separate cat eye collection. Choose a shade, tip model and finish, then preview it on natural hands.</p></div>
+      <div class="nx-catalog-tabs" role="tablist" aria-label="Gel polish collection"><button id="regularTab" type="button" role="tab" aria-selected="true" aria-controls="colorGrid" data-catalog="regular">Regular Gel Polish — 440 Colors</button><button id="catEyeTab" type="button" role="tab" aria-selected="false" aria-controls="colorGrid" data-catalog="cat-eye">Cat Eye Gel Polish — 50 Colors</button></div>
       <section class="nx-tryon" aria-labelledby="tryonTitle">
         <div class="nx-tryon-stage">
-          <div class="nx-hand-preview" id="handPreview"><canvas id="handCanvas" width="900" height="600" role="img" aria-label="Interactive natural hand and nail preview"></canvas></div>
+          <div class="nx-hand-preview" id="handPreview"><canvas id="handCanvas" data-render-quality="natural" width="900" height="600" role="img" aria-label="Interactive natural hand and nail preview"></canvas></div>
           <div class="nx-preview-caption"><span id="previewCode">NN-GP-001</span><strong id="previewName">Loading color…</strong><span id="previewChoice">H105-28 Medium Almond · GLOSSY</span></div>
         </div>
         <div class="nx-tryon-controls">
@@ -43,10 +44,13 @@
             <button type="button" data-shape="h105-1"><b>H105-1</b> Long Coffin</button><button type="button" data-shape="h105-2"><b>H105-2</b> Medium Oval</button><button type="button" data-shape="h105-3"><b>H105-3</b> Medium Coffin</button><button type="button" data-shape="h105-12"><b>H105-12</b> Short Stiletto</button><button type="button" data-shape="h105-28" class="is-active"><b>H105-28</b> Medium Almond</button><button type="button" data-shape="h104-13"><b>H104-13</b> XXL Square</button>
           </div></fieldset>
           <fieldset class="nx-choice-group"><legend>2. Choose top-coat finish</legend><div class="nx-choice-row" id="coatChoices"><button type="button" data-coat="GLOSSY" class="is-active">GLOSSY</button><button type="button" data-coat="MATTE">MATTE</button></div></fieldset>
+          <fieldset class="nx-choice-group"><legend>3. Choose nail length</legend><div class="nx-choice-row" id="lengthChoices"><button type="button" data-length="short">Short</button><button type="button" data-length="medium" class="is-active">Medium</button><button type="button" data-length="long">Long</button><button type="button" data-length="xxl">XXL</button></div><small>The preview switches to the closest available physical tip model for each length.</small></fieldset>
+          <fieldset class="nx-choice-group nx-magnet-controls" id="magnetControls" hidden><legend>Simulated magnetic light band</legend><label>Direction <input id="magnetAngle" type="range" min="-80" max="80" value="-35"></label><label>Strength <input id="magnetStrength" type="range" min="10" max="100" value="80"></label><small>Screen simulation only. The physical magnetic effect changes with light and application.</small></fieldset>
           <div class="nx-selected-tip"><span>Selected physical nail tip</span><a id="selectedTipLink" href="/products/soft-gel-nail-tips/h105-28-clear-medium-almond.html">View H105-28 product →</a></div>
-          <div class="nx-tryon-actions"><a class="nx-button" id="requestCurrent" href="#">Request This Combination</a><button class="nx-button secondary" id="saveCurrent" type="button">Save to Palette</button></div>
+          <div class="nx-tryon-actions"><a class="nx-button" id="requestCurrent" href="#">View Matching Products</a><button class="nx-button secondary" id="saveCurrent" type="button">Save to Palette</button><button class="nx-button secondary" id="savePreview" type="button">Save Preview Image</button><button class="nx-button secondary" id="sharePreview" type="button">Share Preview</button></div><p class="nx-note" id="studioStatus" role="status"></p>
         </div>
       </section>
+      <p id="catalogNotice" class="nx-catalog-notice">Regular gel polish shades NN-GP-001–440 are separate from cat eye shades 001–050. Display colors are digital previews; approve a physical swatch before production.</p>
       <div class="nx-library-controls" aria-label="Color filters">
         <input id="search" type="search" placeholder="Search color name or reference…" aria-label="Search colors">
         <select id="family" aria-label="Filter by color family"><option value="">All families</option></select>
@@ -57,6 +61,7 @@
       <div class="nx-color-grid" id="colorGrid"></div>
       <div class="nx-show-more"><button class="nx-button secondary" id="showMore" type="button">Show More Colors</button></div>
       <div class="nx-selection" id="selection"><div><strong>Your palette</strong><div class="nx-selection-list" id="selectionList"></div></div><div><button class="nx-button secondary" id="copyPalette" type="button">Copy Palette</button> <a class="nx-button" id="requestPalette" href="/#quote">Request Samples</a></div></div>
+      <section class="nx-personal" aria-labelledby="personalTitle" hidden><div><div class="nx-kicker">Your own hand</div><h2 id="personalTitle">Try colors on your photo.</h2><p>Your photo stays in your browser. Tap each nail to add a preview, drag it to the right place, and adjust width, length and angle. This is a manual digital simulation.</p><label class="nx-upload-label" for="handUpload">Choose a hand photo</label><input id="handUpload" type="file" accept="image/jpeg,image/png,image/webp"><p id="personalStatus" class="nx-note" role="status">Choose a photo to begin. No photo is sent to our server.</p><p id="personalChoice" class="nx-note"></p><div class="nx-personal-controls"><label>Nail width <input id="nailWidth" type="range" min="8" max="240" value="42"></label><label>Nail length <input id="nailHeight" type="range" min="12" max="360" value="74"></label><label>Angle <input id="nailAngle" type="range" min="-90" max="90" value="0"></label><button type="button" id="removeNail">Remove selected nail</button><button type="button" id="clearNails">Clear all nails</button></div></div><div class="nx-personal-stage"><canvas id="personalCanvas" width="900" height="600" role="img" aria-label="Your uploaded hand photo with manually placed nail previews" hidden></canvas><p>Choose your photo to see it here. You can use the same shade, shape and length controls above.</p></div></section>
     </div></section>
 
     <section class="nx-section nx-soft"><div class="nx-wrap"><div class="nx-heading"><div class="nx-kicker" style="color:#743b51">For brand development</div><h2>Turn a saved palette into a physical sample plan.</h2><p>Choose a focused group of colors, then discuss formula, opacity, finish, bottle, label, packaging and destination-market documents with our team.</p></div><div class="nx-disclaimer">Digital colors vary by screen, lighting, product chemistry, layer count and finish. Names and PREVIEW references on this page are creative directions, not confirmed production SKUs. Always approve a physical sample and written specification before production.</div></div></section>
@@ -64,41 +69,129 @@
 
   <footer class="nx-footer"><div class="nx-wrap"><div><strong>GZ New Nail</strong><p>OEM/ODM nail product factory · Guangzhou</p></div><div><a href="/nail-forecast/">Nail Forecast</a> · <a href="/#quote">Request Samples</a> · <a href="/privacy-policy/">Privacy</a></div></div></footer>
   <script src="/assets/nail-experience/colors.js"></script>
+  <script src="/assets/nail-experience/cat-eye-colors.js"></script>
   <script src="/assets/nail-experience/photoreal-tryon.js"></script>
+  <script src="/assets/nail-experience/personal-tryon.js"></script>
   <script>
-  (()=>{
-    const grid=document.getElementById('colorGrid'),search=document.getElementById('search'),family=document.getElementById('family'),finish=document.getElementById('finish'),system=document.getElementById('system'),selection=document.getElementById('selection'),selectionList=document.getElementById('selectionList'),handPreview=document.getElementById('handPreview'),showMore=document.getElementById('showMore');
-    const shapes={
-      'h105-1':{label:'H105-1 Long Coffin',url:'/products/soft-gel-nail-tips/h105-1-half-matte-long-coffin.html'},
-      'h105-2':{label:'H105-2 Medium Oval',url:'/products/soft-gel-nail-tips/h105-2-half-matte-medium-oval.html'},
-      'h105-3':{label:'H105-3 Medium Coffin',url:'/products/soft-gel-nail-tips/h105-3-matte-medium-coffin.html'},
-      'h105-12':{label:'H105-12 Short Stiletto',url:'/products/soft-gel-nail-tips/h105-12-matte-short-stiletto.html'},
-      'h105-28':{label:'H105-28 Medium Almond',url:'/products/soft-gel-nail-tips/h105-28-clear-medium-almond.html'},
-      'h104-13':{label:'H104-13 XXL Straight Square',url:'/products/soft-gel-nail-tips/h104-13-xxl-straight-square-nail-tips.html'}
+  (() => {
+    const $ = id => document.getElementById(id);
+    const grid = $('colorGrid'), search = $('search'), family = $('family'), finish = $('finish'), system = $('system');
+    const shapes = {
+      'h105-1':{label:'H105-1 Long Coffin',length:'long',url:'/products/soft-gel-nail-tips/h105-1-half-matte-long-coffin.html'},
+      'h105-2':{label:'H105-2 Medium Oval',length:'medium',url:'/products/soft-gel-nail-tips/h105-2-half-matte-medium-oval.html'},
+      'h105-3':{label:'H105-3 Medium Coffin',length:'medium',url:'/products/soft-gel-nail-tips/h105-3-matte-medium-coffin.html'},
+      'h105-12':{label:'H105-12 Short Stiletto',length:'short',url:'/products/soft-gel-nail-tips/h105-12-matte-short-stiletto.html'},
+      'h105-28':{label:'H105-28 Medium Almond',length:'medium',url:'/products/soft-gel-nail-tips/h105-28-clear-medium-almond.html'},
+      'h104-13':{label:'H104-13 XXL Straight Square',length:'xxl',url:'/products/soft-gel-nail-tips/h104-13-xxl-straight-square-nail-tips.html'}
     };
-    let saved=JSON.parse(localStorage.getItem('nn-palette')||'[]').filter(id=>window.NN_COLORS.some(c=>c.id===id));
-    let current=window.NN_COLORS.find(c=>c.id===new URLSearchParams(location.search).get('color'))||window.NN_COLORS.find(c=>c.id===saved[0])||window.NN_COLORS.find(c=>c.id==='NN-GP-401')||window.NN_COLORS[0];
-    let selectedShape=shapes[localStorage.getItem('nn-shape')]?localStorage.getItem('nn-shape'):'h105-28',selectedCoat=localStorage.getItem('nn-coat')||'GLOSSY',visibleLimit=48;
-    const unique=key=>[...new Set(window.NN_COLORS.map(c=>c[key]))].sort();
-    function options(el,values){el.insertAdjacentHTML('beforeend',values.map(v=>`<option value="${v}">${v}</option>`).join(''))}
-    options(family,unique('family'));options(finish,unique('finish'));options(system,unique('system'));
-    const q=new URLSearchParams(location.search).get('search');if(q)search.value=q;
-    function contrast(hex){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (.299*r+.587*g+.114*b)>165?'dark':'light'}
-    function card(c){const isCurrent=current&&current.id===c.id;return `<button class="nx-color-key ${isCurrent?'is-current':''} text-${contrast(c.hex)}" data-try="${c.id}" style="--swatch:${c.hex}" aria-label="Preview ${c.name}, ${c.id}"><span>${c.id.replace('NN-GP-','')}</span><strong>${c.name}</strong></button>`}
-    function updatePreview(){if(!current)return;window.NN_tryon.update({color:current,shape:selectedShape,coat:selectedCoat});document.getElementById('previewCode').textContent=current.id;document.getElementById('previewName').textContent=current.name;document.getElementById('previewChoice').textContent=`${shapes[selectedShape].label} · ${selectedCoat}`;document.querySelectorAll('[data-shape]').forEach(b=>b.classList.toggle('is-active',b.dataset.shape===selectedShape));document.querySelectorAll('[data-coat]').forEach(b=>b.classList.toggle('is-active',b.dataset.coat===selectedCoat));const tipLink=document.getElementById('selectedTipLink');tipLink.href=shapes[selectedShape].url;tipLink.textContent=`View ${shapes[selectedShape].label.split(' ')[0]} product →`;const message=`Hello NEWNAIL, I would like a physical sample for ${current.name} (${current.id}), ${shapes[selectedShape].label}, ${selectedCoat} top-coat finish. Original texture: ${current.finish}.`;const link=document.getElementById('requestCurrent');link.href=`https://wa.me/8618686858175?text=${encodeURIComponent(message)}`;link.target='_blank';link.rel='noopener'}
-    function setCurrent(id,scroll=true){current=window.NN_COLORS.find(c=>c.id===id)||current;updatePreview();grid.querySelectorAll('.nx-color-key').forEach(key=>key.classList.toggle('is-current',key.dataset.try===current.id));if(scroll)document.querySelector('.nx-tryon').scrollIntoView({behavior:'smooth',block:'center'})}
-    function toggleSaved(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id].slice(-12);render();updateSelection()}
-    function updateSelection(){localStorage.setItem('nn-palette',JSON.stringify(saved));const colors=saved.map(id=>window.NN_COLORS.find(c=>c.id===id)).filter(Boolean);selection.classList.toggle('is-visible',colors.length>0);selectionList.innerHTML=colors.map(c=>`<span class="nx-selected-dot"><i style="--swatch:${c.hex}"></i>${c.name}</span>`).join('');document.getElementById('requestPalette').href=`https://wa.me/8618686858175?text=${encodeURIComponent(`Hello NEWNAIL, I would like to discuss physical samples for: ${colors.map(c=>`${c.name} (${c.id})`).join(', ')}. Preferred shape: ${shapes[selectedShape].label}. Top-coat finish: ${selectedCoat}.`)}`}
-    function bindCards(){grid.querySelectorAll('[data-try]').forEach(btn=>btn.addEventListener('click',()=>setCurrent(btn.dataset.try)))}
-    function render(){const term=search.value.trim().toLowerCase();const matches=window.NN_COLORS.filter(c=>(!term||`${c.name} ${c.id} ${c.family} ${c.finish}`.toLowerCase().includes(term))&&(!family.value||c.family===family.value)&&(!finish.value||c.finish===finish.value)&&(!system.value||c.system===system.value));const shown=matches.slice(0,visibleLimit);document.getElementById('count').textContent=`Showing ${shown.length} of ${matches.length} matching colors. Select a compact color key to try it on the fixed hand model.`;grid.innerHTML=shown.length?shown.map(card).join(''):'<div class="nx-empty">No colors match these filters. Try a broader search.</div>';showMore.hidden=shown.length>=matches.length;bindCards()}
-    [search,family,finish,system].forEach(el=>el.addEventListener(el===search?'input':'change',()=>{visibleLimit=48;render()}));
-    showMore.addEventListener('click',()=>{visibleLimit+=48;render()});
-    document.querySelectorAll('[data-shape]').forEach(btn=>btn.addEventListener('click',()=>{selectedShape=btn.dataset.shape;localStorage.setItem('nn-shape',selectedShape);updatePreview();updateSelection()}));
-    document.querySelectorAll('[data-coat]').forEach(btn=>btn.addEventListener('click',()=>{selectedCoat=btn.dataset.coat;localStorage.setItem('nn-coat',selectedCoat);updatePreview();updateSelection()}));
-    document.querySelectorAll('[data-tone]').forEach(btn=>btn.addEventListener('click',()=>window.NN_tryon.setTone(btn.dataset.tone,{color:current,shape:selectedShape,coat:selectedCoat})));
-    document.getElementById('saveCurrent').addEventListener('click',()=>toggleSaved(current.id));
-    document.getElementById('copyPalette').addEventListener('click',async()=>{const text=saved.map(id=>{const c=window.NN_COLORS.find(x=>x.id===id);return `${c.name} (${c.id}) — ${shapes[selectedShape].label}, ${selectedCoat}, ${c.finish}`}).join('\n');try{await navigator.clipboard.writeText(text);document.getElementById('copyPalette').textContent='Copied ✓'}catch(e){alert(text)}});
-    render();updatePreview();updateSelection();
+    const params = new URLSearchParams(location.search);
+    const regular = window.NN_COLORS;
+    let catalogMode = 'regular', catEye = [], catalog = regular;
+    let selectedShape = shapes[localStorage.getItem('nn-shape')] ? localStorage.getItem('nn-shape') : 'h105-28';
+    let photoShape = selectedShape, selectedLength = shapes[selectedShape].length, selectedCoat = localStorage.getItem('nn-coat') === 'MATTE' ? 'MATTE' : 'GLOSSY';
+    let current = regular.find(color => color.id === params.get('color')) || regular.find(color => color.id === 'NN-GP-401') || regular[0];
+    const lastSelected = {regular:current.id,'cat-eye':null};
+    let saved = JSON.parse(localStorage.getItem('nn-palette') || '[]').filter(id => regular.some(color => color.id === id));
+    let visibleLimit = 48;
+    const catMode = () => catalogMode === 'cat-eye';
+    const magnet = () => catMode() ? { angle: Number($('magnetAngle').value), strength: Number($('magnetStrength').value) / 100 } : null;
+    const selection = () => ({ color: current, shape: selectedShape, coat: catMode() ? 'GLOSSY' : selectedCoat, length: selectedLength, magnet: magnet() });
+    const personalSelection = () => ({ ...selection(), shape: photoShape });
+    const savedKey = () => catMode() ? 'nn-palette-cat-eye' : 'nn-palette';
+    const unique = key => [...new Set(regular.map(color => color[key]))].sort();
+    for (const [el, key] of [[family,'family'],[finish,'finish'],[system,'system']]) unique(key).forEach(value => el.add(new Option(value,value)));
+    if (params.get('search')) search.value = params.get('search');
+
+    function contrast(hex) { const n = parseInt(hex.slice(1),16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return .299*r + .587*g + .114*b > 165 ? 'dark' : 'light'; }
+    function card(color) {
+      const active = current && color.id === current.id;
+      if (catMode()) return `<button class="nx-color-key nx-cat-key ${active ? 'is-current' : ''}" data-try="${color.id}" aria-label="Preview cat eye shade ${color.id}"><canvas data-swatch="${color.id}" aria-hidden="true"></canvas><span>${color.id}</span></button>`;
+      return `<button class="nx-color-key ${active ? 'is-current' : ''} text-${contrast(color.hex)}" data-try="${color.id}" style="--swatch:${color.hex}" aria-label="Preview ${color.name}, ${color.id}"><span>${color.id.replace('NN-GP-','')}</span><strong>${color.name}</strong></button>`;
+    }
+    function render() {
+      const term = search.value.trim().toLowerCase();
+      const matches = catalog.filter(color => (!term || `${color.name} ${color.id} ${color.key || ''} ${color.family || ''} ${color.finish || ''}`.toLowerCase().includes(term)) && (catMode() || ((!family.value || color.family === family.value) && (!finish.value || color.finish === finish.value) && (!system.value || color.system === system.value))));
+      const shown = matches.slice(0,visibleLimit);
+      $('count').textContent = `Showing ${shown.length} of ${matches.length} ${catMode() ? 'cat eye shades from the original 001–050 swatch sheet' : 'regular gel polish colors'}. Select a key to preview it.`;
+      grid.innerHTML = shown.length ? shown.map(card).join('') : '<div class="nx-empty">No colors match. Try a broader search.</div>';
+      if (catMode()) grid.querySelectorAll('[data-swatch]').forEach(canvas => window.NN_CAT_EYE.drawSwatch(canvas, catalog.find(color => color.id === canvas.dataset.swatch)));
+      grid.querySelectorAll('[data-try]').forEach(button => button.addEventListener('click', () => setCurrent(button.dataset.try)));
+      $('showMore').hidden = shown.length >= matches.length;
+    }
+    function updatePreview() {
+      if (!current) return;
+      window.NN_tryon.update(selection());
+      window.NN_personalTryon.setSelection(personalSelection());
+      $('previewCode').textContent = catMode() ? `CAT EYE ${current.id}` : current.id;
+      $('previewName').textContent = catMode() ? 'Magnetic Gel Polish' : current.name;
+      $('previewChoice').textContent = `${shapes[selectedShape].label} · ${catMode() ? 'MAGNETIC PREVIEW' : selectedCoat}`;
+      $('personalChoice').textContent = `Your photo: ${shapes[photoShape].label} shape · ${selectedLength.toUpperCase()} length · ${catMode() ? 'magnetic preview' : selectedCoat}.`;
+      document.querySelectorAll('[data-shape]').forEach(button => { const active = button.dataset.shape === selectedShape; button.classList.toggle('is-active',active); button.setAttribute('aria-pressed',String(active)); });
+      document.querySelectorAll('[data-length]').forEach(button => { const active = button.dataset.length === selectedLength; button.classList.toggle('is-active',active); button.setAttribute('aria-pressed',String(active)); });
+      document.querySelectorAll('[data-coat]').forEach(button => { const active = button.dataset.coat === selectedCoat; button.classList.toggle('is-active',active); button.setAttribute('aria-pressed',String(active)); });
+      $('selectedTipLink').href = shapes[selectedShape].url;
+      $('selectedTipLink').textContent = `View ${shapes[selectedShape].label.split(' ')[0]} nail tip →`;
+      $('requestCurrent').href = '/products/private-label-gel-polish/';
+      $('requestCurrent').textContent = `View ${catMode() ? 'Cat Eye' : 'Gel Polish'} Product System →`;
+    }
+    function setCurrent(id,scroll = true) {
+      current = catalog.find(color => color.id === id) || current;
+      updatePreview();
+      grid.querySelectorAll('[data-try]').forEach(key => key.classList.toggle('is-current',key.dataset.try === current.id));
+      if (scroll) document.querySelector('.nx-tryon').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    function updateSaved() {
+      localStorage.setItem(savedKey(), JSON.stringify(saved));
+      const colors = saved.map(id => catalog.find(color => color.id === id)).filter(Boolean);
+      $('selection').classList.toggle('is-visible',colors.length > 0);
+      $('selectionList').replaceChildren(...colors.map(color => { const chip = document.createElement('span'); chip.className = 'nx-selected-dot'; const dot = document.createElement('i'); dot.style.setProperty('--swatch',color.hex); chip.append(dot,document.createTextNode(`${catMode() ? 'Cat Eye ' : ''}${color.id} · ${color.name}`)); return chip; }));
+      $('requestPalette').href = '/products/private-label-gel-polish/';
+      $('requestPalette').textContent = 'View Gel Polish Products';
+    }
+    function setCatalog(mode) {
+      if (current && mode !== catalogMode) lastSelected[catalogMode] = current.id;
+      catalogMode = mode; catalog = catMode() ? catEye : regular;
+      visibleLimit = catMode() ? 50 : 48;
+      search.value = ''; family.value = ''; finish.value = ''; system.value = '';
+      for (const id of ['regularTab','catEyeTab']) { const button = $(id), active = button.dataset.catalog === mode; button.setAttribute('aria-selected',String(active)); button.classList.toggle('is-active',active); }
+      $('magnetControls').hidden = !catMode(); $('coatChoices').hidden = catMode();
+      family.hidden = catMode(); finish.hidden = catMode(); system.hidden = catMode();
+      $('catalogNotice').textContent = catMode() ? 'Cat Eye Gel Polish 001–050 is a separate collection. Swatches come from the supplied original sheet; digital base color and magnetic band are simulations, not measured product specifications.' : 'Regular Gel Polish NN-GP-001–440 remains separate from Cat Eye 001–050. Display colors are digital previews; approve a physical swatch before production.';
+      saved = JSON.parse(localStorage.getItem(savedKey()) || '[]').filter(id => catalog.some(color => color.id === id));
+      const deepLinked = (catMode() ? params.get('catalog') === 'cat-eye' : params.get('catalog') !== 'cat-eye') ? params.get('color') : null;
+      current = catalog.find(color => color.id === lastSelected[mode]) || catalog.find(color => color.id === deepLinked) || catalog.find(color => color.id === saved[0]) || catalog[0];
+      render(); updatePreview(); updateSaved();
+    }
+    $('regularTab').addEventListener('click', () => setCatalog('regular'));
+    $('catEyeTab').addEventListener('click', async () => {
+      $('studioStatus').textContent = 'Loading the original cat eye swatch sheet…';
+      try { catEye = await window.NN_CAT_EYE.load(); setCatalog('cat-eye'); $('studioStatus').textContent = ''; }
+      catch (error) { $('studioStatus').textContent = `${error.message} Cat eye preview is unavailable until the original sheet loads.`; }
+    });
+    [search,family,finish,system].forEach(el => el.addEventListener(el === search ? 'input' : 'change', () => { visibleLimit = catMode() ? 50 : 48; render(); }));
+    $('showMore').addEventListener('click', () => { visibleLimit += 48; render(); });
+    document.querySelectorAll('[data-shape]').forEach(button => button.addEventListener('click', () => { selectedShape = button.dataset.shape; photoShape = selectedShape; selectedLength = shapes[selectedShape].length; localStorage.setItem('nn-shape',selectedShape); updatePreview(); }));
+    document.querySelectorAll('[data-length]').forEach(button => button.addEventListener('click', () => { selectedLength = button.dataset.length; if (shapes[selectedShape].length !== selectedLength) { selectedShape = {short:'h105-12',medium:'h105-28',long:'h105-1',xxl:'h104-13'}[selectedLength]; } updatePreview(); }));
+    document.querySelectorAll('[data-coat]').forEach(button => button.addEventListener('click', () => { selectedCoat = button.dataset.coat; localStorage.setItem('nn-coat',selectedCoat); updatePreview(); }));
+    document.querySelectorAll('[data-tone]').forEach(button => button.addEventListener('click', () => window.NN_tryon.setTone(button.dataset.tone,selection())));
+    for (const id of ['magnetAngle','magnetStrength']) $(id).addEventListener('input',updatePreview);
+    $('saveCurrent').addEventListener('click', () => { saved = saved.includes(current.id) ? saved.filter(id => id !== current.id) : [...saved,current.id].slice(-12); updateSaved(); $('studioStatus').textContent = 'Shade saved to your local palette.'; });
+    $('copyPalette').addEventListener('click', async () => { const text = saved.map(id => { const color = catalog.find(item => item.id === id); return `${catMode() ? 'Cat Eye ' : ''}${color.id} · ${color.name}`; }).join('\n'); try { await navigator.clipboard.writeText(text); $('studioStatus').textContent = 'Palette copied.'; } catch (_) { $('studioStatus').textContent = `Copy your palette: ${text}`; } });
+    function activeImage() { return window.NN_personalTryon.hasPhoto ? window.NN_personalTryon.exportCanvas() : $('handCanvas').toDataURL('image/png'); }
+    function downloadImage() { const link = document.createElement('a'); link.download = `gz-new-nail-${catMode() ? 'cat-eye-' : ''}${current.id.toLowerCase()}-tryon.png`; link.href = activeImage(); link.click(); }
+    $('savePreview').addEventListener('click', () => { downloadImage(); $('studioStatus').textContent = 'Preview image saved. Digital simulation only.'; });
+    $('sharePreview').addEventListener('click', async () => {
+      const label = `${catMode() ? 'Cat Eye ' : ''}${current.id} · ${current.name} · ${shapes[selectedShape].label}`;
+      try {
+        const blob = await (await fetch(activeImage())).blob();
+        const file = new File([blob], 'gz-new-nail-tryon.png', {type:'image/png'});
+        if (navigator.share && navigator.canShare?.({files:[file]})) { await navigator.share({files:[file],title:'GZ New Nail color preview',text:label}); $('studioStatus').textContent = 'Share sheet opened.'; return; }
+      } catch (error) { if (error.name === 'AbortError') return; }
+      downloadImage(); $('studioStatus').textContent = 'Your browser cannot share this image directly. The PNG was saved for you to share.';
+    });
+    setCatalog('regular');
+    if (params.get('catalog') === 'cat-eye') $('catEyeTab').click();
+    else if (params.get('search')) { search.value = params.get('search'); render(); }
   })();
   </script>
 </body>
