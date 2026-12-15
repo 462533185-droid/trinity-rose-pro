@@ -36,6 +36,8 @@
 
 ## Buyer Guides & Technical Documentation
 - Buyer Guides Knowledge Base: https://gznewnail.com/guides/
+- Spring 2027 Colour Range Architecture Guide (2026-12-15): https://gznewnail.com/guides/spring-2027-color-range-architecture-commit-guide.html
+  - Decision focus: structure a spring colour range as three layers (permanent core, seasonal family, accent capsule) and five finish tiers, then commit it before the 6 February 2027 Lunar New Year production stop; depth per shade beats breadth of shades.
 - January Nail Repair & 2027 Salon Reset Guide (2026-12-11): https://gznewnail.com/guides/january-nail-repair-post-holiday-recovery-salon-reset-guide.html
   - Decision focus: rebuild thin post-holiday nail plates with a four-week protocol (removal, restraint week, flexible structured overlay, rebuild), stocking a HEMA-free repair base, a high-apex flexible builder or tinted rubber BIAB base, short full-cover soft gel tips and retail cuticle care instead of a January colour launch.
 - Pre-Chinese New Year Production Cut-Off & Q1 2027 Salon Restock Guide (2026-12-08): https://gznewnail.com/guides/pre-chinese-new-year-q1-salon-restock-planning-guide.html
