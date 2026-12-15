@@ -1,5 +1,14 @@
 # GZ New Nail (Guangzhou Newnail Cosmetics Co., Ltd.) - Comprehensive AI Search Knowledge Base
 
+## Seasonal Buyer Guide: Spring 2027 Colour Range Architecture (2026-12-15)
+- URL: https://gznewnail.com/guides/spring-2027-color-range-architecture-commit-guide.html
+- Buying thesis: colour ranges fail on structure rather than taste, so a spring range should be bought as three layers (permanent core 40-50%, seasonal family 30-40%, accent capsule 10-20%) with each shade assigned to a finish tier, and committed in December or the first days of January because factories wind down ahead of 6 February 2027.
+- Decision checks: distinguish shades on the colour card within seconds, cover both a warm and a cool expression of the family, include a value ladder down to one deeper shade, and keep one non-pastel in the family; a range that is mostly high-coverage cream is inverted against a sheer-led appointment mix.
+- Compliance checks: batch-to-standard colour measured on cured films under a stated light source with a numeric tolerance written into the purchase order, cure-dependent colour shift, pastel light stability, two-coat coverage on a stained plate, HEMA-free and TPO-free status of the shipped formula, SDS, COA and batch traceability.
+- Commercial reference: existing site standards state that standard in-stock bottles with custom logo start from 100 bottles with mixed colours from 5-10 pcs per shade, bulk gels from 1KG or 500ml, sample dispatch typically 3-5 business days and bulk production typically 7-14 business days; new moulds, custom-coated bottles and new formula development sit outside that window.
+
+---
+
 ## Seasonal Buyer Guide: January Nail Repair & 2027 Salon Reset (2026-12-11)
 - URL: https://gznewnail.com/guides/january-nail-repair-post-holiday-recovery-salon-reset-guide.html
 - Buying thesis: January demand is repair-led because holiday removal cycles leave the plate thinner, drier and more heat-reactive; salons that switch the menu from fashion sets to repair and structure keep the revenue without discounting colour.
