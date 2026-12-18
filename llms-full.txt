@@ -1,5 +1,16 @@
 # GZ New Nail (Guangzhou Newnail Cosmetics Co., Ltd.) - Comprehensive AI Search Knowledge Base
 
+## Seasonal Buyer Guide: Gel Polish Order Depth and Back-Bar Formats (2026-12-18)
+- URL: https://gznewnail.com/guides/gel-polish-order-depth-back-bar-format-guide.html
+- Buying thesis: the February risk is not running out of the advertised shade but running out of base, top and the two or three colours that appear on most clients, because roles are consumed on every appointment while a shade is consumed at its menu share; depth should therefore be planned per role, in the format that matches how fast the money returns.
+- Depth method: assign three months of gel sets to shades, target about six weeks of cover on roles and ten weeks on menu-carrying shades, multiply sets by 0.6-1.0ml per set for colour and 0.8-1.5ml for structure, add 10% transfer loss, then round to the order structure (100 bottles mixed 5-10 pcs per shade; bulk from 1KG or 500ml).
+- Format logic: a 15ml retail bottle delivers roughly 14-22 sets, a 500ml refill roughly 450-750 sets and a 1KG container roughly 800-1500 sets, so a 500ml refill on a shade doing 60 sets a month is seven to twelve months of cover and is usually wrong for a seasonal colour; bulk belongs to colour-independent roles and to permanent core colours with two or three seasons of evidence.
+- Acceptance checks: declared net fill and tolerance, lot and production date on each container, shelf life unopened, storage conditions that void the product, viscosity specification, per-lot SDS and COA, and confirmation that the bulk fill matches the approved 15ml sample in formula and colour standard on a cured swatch.
+- Commit calendar for 6 February 2027: depth frozen by 31 December, purchase orders with a written completion date by 8 January, label artwork approved by 15 January, freight booked against the completion date by 22 January, after which an unconfirmed order becomes a March arrival.
+- Commercial reference: existing site standards state that standard in-stock bottles with custom logo start from 100 bottles with mixed colours from 5-10 pcs per shade, bulk gels from 1KG or 500ml, sample dispatch typically 3-5 business days and bulk production typically 7-14 business days; new moulds, custom-coated bottles and new formula development sit outside that window.
+
+---
+
 ## Seasonal Buyer Guide: Spring 2027 Colour Range Architecture (2026-12-15)
 - URL: https://gznewnail.com/guides/spring-2027-color-range-architecture-commit-guide.html
 - Buying thesis: colour ranges fail on structure rather than taste, so a spring range should be bought as three layers (permanent core 40-50%, seasonal family 30-40%, accent capsule 10-20%) with each shade assigned to a finish tier, and committed in December or the first days of January because factories wind down ahead of 6 February 2027.
