@@ -8,7 +8,7 @@
 
 <head>
 
-<script defer src="/assets/analytics.js?v=20260914"></script>
+<script defer src="/assets/analytics.js?v=20261220"></script>
 
 
 
@@ -6527,7 +6527,7 @@ body.luxury-editorial{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;fo
 
 
 
-  <section id="core-categories"><div class="container"><div class="core-head"><div><span class="core-kicker">OUR THREE CORE COLLECTIONS</span><h2>Choose your starting point.</h2></div><p>Explore our main product categories, compare customization options and plan your first sample order.</p></div><div class="core-grid"><a class="core-card" href="/products/nail-polish-system/"><img width="1050" height="1050" src="/assets/web-optimized/halal-nail-polish-product-56a660fd.webp" alt="Halal Nail Polish product reference" loading="lazy"><div class="core-copy"><h3>Halal Nail Polish</h3><p>Custom colors, bottles and packaging. Contact us to review certification details for your order.</p><span class="core-moq">100 bottles · mixed colors · from 5 per shade</span><span class="core-link">Explore customization & samples ↗</span></div></a><a class="core-card" href="/products/builder-extension-gel/"><img width="1050" height="1050" src="/assets/web-optimized/builder-gel-product-8e6ea93f.webp" alt="Builder Gel product reference" loading="lazy"><div class="core-copy"><h3>Builder Gel</h3><p>HEMA-free & TPO-free UV gels. Discuss viscosity, shades and bottle or jar packaging.</p><span class="core-moq">In-stock bottles: 100 pcs · from 5 per shade</span><span class="core-link">Explore customization & samples ↗</span></div></a><a class="core-card" href="/products/acrylic-dipping-system/"><img width="1050" height="1050" src="/assets/web-optimized/acrylic-powder-product-e1ff1aeb.webp" alt="Acrylic Powder product reference" loading="lazy"><div class="core-copy"><h3>Acrylic Powder</h3><p>Build a professional powder collection. Evaluate shades and performance with your monomer.</p><span class="core-moq">1 oz: 100 mixed-color jars · bulk: 1 kg</span><span class="core-link">Explore customization & samples ↗</span></div></a></div><div class="core-strip"><span>Free samples · shipping paid by customer</span><span>Sample dispatch: typically 3–5 days</span><span>Bulk lead time: typically 7–14 days, order dependent</span></div></div></section><section id="catalog" class="soft">
+  <section id="core-categories"><div class="container"><div class="core-head"><div><span class="core-kicker">OUR THREE CORE COLLECTIONS</span><h2>Choose your starting point.</h2></div><p>Explore our main product categories, compare customization options and plan your first sample order.</p></div><div class="core-grid"><a class="core-card" href="/products/nail-polish-system/"><img width="1050" height="1050" src="/assets/web-optimized/halal-nail-polish-product-56a660fd.webp" alt="Halal Nail Polish product reference" loading="lazy"><div class="core-copy"><h3>Halal Nail Polish</h3><p>Custom colors, bottles and packaging. Contact us to review certification details for your order.</p><span class="core-moq">100 bottles · mixed colors · from 5 per shade</span><span class="core-link">Explore customization & samples ↗</span></div></a><a class="core-card" href="/products/builder-extension-gel/"><img width="1050" height="1050" src="/assets/web-optimized/builder-gel-product-8e6ea93f.webp" alt="Builder Gel product reference" loading="lazy"><div class="core-copy"><h3>Builder Gel</h3><p>HEMA-free & TPO-free UV gels. Discuss viscosity, shades and bottle or jar packaging.</p><span class="core-moq">In-stock bottles: 100 pcs · from 5 per shade</span><span class="core-link">Compare bottled & bulk builder gel ↗</span></div></a><a class="core-card" href="/products/acrylic-dipping-system/"><img width="1050" height="1050" src="/assets/web-optimized/acrylic-powder-product-e1ff1aeb.webp" alt="Acrylic Powder product reference" loading="lazy"><div class="core-copy"><h3>Acrylic Powder</h3><p>Build a professional powder collection. Evaluate shades and performance with your monomer.</p><span class="core-moq">1 oz: 100 mixed-color jars · bulk: 1 kg</span><span class="core-link">Compare retail jars & bulk powder ↗</span></div></a></div><div class="core-strip"><span>Free samples · shipping paid by customer</span><span>Sample dispatch: typically 3–5 days</span><span>Bulk lead time: typically 7–14 days, order dependent</span></div></div></section><section id="catalog" class="soft">
 
 
 
@@ -12829,27 +12829,7 @@ body.luxury-editorial{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;fo
 
 
 
-    document.addEventListener("click", event => {
-
-
-
-      const link = event.target.closest("a[href]");
-
-
-
-      if (!link) return;
-
-
-
-      if (link.href.includes("wa.me/")) recordLead("whatsapp_link");
-
-
-
-      if (link.protocol === "mailto:") recordLead("email_link");
-
-
-
-    });    catalogSearch.addEventListener("input", event => renderSearch(event.target.value));
+        catalogSearch.addEventListener("input", event => renderSearch(event.target.value));
 
 
 
