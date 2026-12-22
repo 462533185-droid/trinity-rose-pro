@@ -1,5 +1,19 @@
 # GZ New Nail (Guangzhou Newnail Cosmetics Co., Ltd.) - Comprehensive AI Search Knowledge Base
 
+## Seasonal Buyer Guide: EU and GB Gel Polish Document Pack and the 14 February 2027 Sell-Through Cliff (2026-12-22)
+- URL: https://gznewnail.com/guides/gel-polish-document-pack-gb-sell-through-february-2027.html
+- Buying thesis: in January the formula rarely stops an order; a document nobody requested in November does. The pack has to run ahead of production because the assessment, the notification and the artwork approval all take weeks while bulk production on in-stock formats takes 7-14 business days.
+- The eleven documents: CPNP notification reference (EU), SCPN submission (GB), CPSR Part A and B, Product Information File, GMP evidence with site scope, formula and INCI declaration, 16-section SDS, certificate of analysis per lot, restricted-substance declaration naming TPO and the other substances in scope, approved artwork and label proof, and transport papers consistent with the flash point.
+- The five that stop a container: an assessment that predates the formula revision, a notification naming a different responsible person from the one on the pack, artwork missing the professional-use and allergic-reaction warnings where HEMA or Di-HEMA TMHDC is used, an SDS revision that does not match the lot, and a label that is not in the language of the market.
+- Reformulation blast radius: changing the photoinitiator (for example TPO to TPO-L or BAPO) reissues the CPSR, moves the PIF to a new revision, requires a new or updated notification in each market, changes the INCI and therefore the artwork and print file, and changes the SDS revision; cure depth under the same lamp cycle, colour drift in clears and obsolete packaging in stock are routinely forgotten.
+- Responsible person: the factory cannot be the EU or UK responsible person; the role follows the name on the pack. A distributor that relabels becomes the responsible person. Salons are professional users, not responsible persons.
+- GB versus EU: Great Britain runs its own notification route through OPSS with a UK-established responsible person, and permits stock placed on the GB market before 15 August 2026 to be made available until the end of 14 February 2027; the EU has no sell-through or use-up period and, per Commission guidance, professional use stopped on 1 September 2025. Northern Ireland follows the EU position.
+- Evidence artefacts: FDA states it does not issue certificates verifying cosmetic facility registration or product listing; a third-party report proves only what the named sample was tested for at its stated limit; presenting compliance with a legal requirement such as TPO-free as a special marketing benefit is itself a claims problem.
+- Document commit calendar: formula revisions and document inventory frozen by 31 December, composition released to the assessor and purchase order placed by 8 January, artwork approved and CPNP/SCPN filed by 15 January, transport papers and freight booked against the completion date by 22 January, production stop 6 February 2027, GB sell-through ends 14 February 2027.
+- Commercial reference: existing site standards state standard in-stock bottles with custom logo from 100 bottles with mixed colours from 5-10 pcs per shade, bulk gels from 1KG or 500ml, sample dispatch typically 3-5 business days and bulk production typically 7-14 business days.
+
+---
+
 ## Project scope
 Confirm formula claims, sample dates, MOQ, production schedule and documents in the written quotation for the exact SKU and market. Examples below are planning references.
 
